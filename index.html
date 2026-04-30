@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ff9eb5, #ffc0cb);
+  text-align: center;
+}
+
+/* شاشة الباسورد */
+#login {
+  margin-top: 150px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  text-align: center;
+  background: #fff0f5;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #ff69b4;
+  color: white;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* المحتوى */
+#content {
+  display: none;
+  padding: 20px;
+}
+
+/* النص */
+#text {
+  font-size: 20px;
+  line-height: 1.8; /* 👈 يمنع الكلام يدخل في بعضه */
+  white-space: pre-line; /* 👈 يخلي السطور تنزل تحت بعض */
+}
+
+/* القلوب */
+.heart {
+  position: fixed;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الباسورد -->
+<div id="login">
+  <h2>💖 Enter Password 💖</h2>
+  <input type="password" id="pass" placeholder="اكتبي الباسورد يا حتة 💖✨">
+  <br>
+  <button onclick="checkPass()">دخول</button>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+
+  <h1 id="text"></h1>
+
+  <!-- 👇 حط صورتك هنا -->
+  <img src="photo/IMG_20260328_125938_049.webp">
+
+</div>
+
+<script>
+
+// 👇 غير الباسورد هنا
+let correctPassword = "3535";
+
+// 👇👇👇 اكتب النص بتاعك هنا 👇👇👇
+let message = `"كل سنة وانتي طيبة يا أغلى حد في حياتي كلها،
+انتي أمي وأختي وصحبي وكل حاجة ليا، وانتي عارفة أنا بحبك قد إيه.
+ولو سألوني نفسك في إيه، أقولهم إني أكمل حياتي كلها معاكي ونتجوز ونخلف 3 أولاد.
+كل سنة وانتي مجناني ومطلعة عيني معاكي، بس بصراحة يا منة انتي مجنونة 😂 بس عادي يا عم، على قلبي زي العسل.
+عقبال مليون سنة في صحة وسعادة يا حتة مني،
+وإن شاء الله تكون سنة فل عليكي وعليا يا قلبي️`;
+
+// فتح الموقع
+function checkPass() {
+  let password = document.getElementById("pass").value;
+
+  if(password === correctPassword) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    startHearts();
+    showText();
+  } else {
+    alert("غلط ❌");
+  }
+}
+
+// عرض النص مرة واحدة (مفيش تهنيج)
+function showText() {
+  document.getElementById("text").innerText = message;
+}
+
+// القلوب
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+
+</script>
+
+</body>
+</html>
